@@ -147,3 +147,95 @@ button { font: inherit; color: inherit; border: none; cursor: pointer; touch-act
 .menu { justify-content: center; }
 .menu .titulo { margin-bottom: 12px; }
 .escuchar { font-size: 96px; animation: rebote 1.5s infinite; cursor: pointer; }
+
+/* ===== v2: perfiles, temas nuevos, números grandes ===== */
+input { user-select: text; -webkit-user-select: text; font: inherit; }
+.avatar { font-size: 1.4em; }
+
+/* Inicio: quién juega y temas más compactos */
+.quien { align-self: flex-start; background: #fff; border-radius: 999px; padding: 6px 16px 6px 8px; font-size: 20px; font-weight: 800; box-shadow: 0 3px 0 #0002; display: flex; align-items: center; gap: 8px; }
+.quien small { font-weight: 400; color: #999; font-size: 13px; margin-left: 4px; }
+.modulos { gap: 14px; }
+.modulo { padding: 14px 20px; font-size: clamp(26px, 7vw, 36px); }
+
+/* Elegir perfil */
+.perfiles { justify-content: center; }
+.lista-perfiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 16px; width: min(92vw, 520px); }
+.perfil-btn { background: #fff; border-radius: 24px; padding: 18px 10px; box-shadow: 0 5px 0 #0002; display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 24px; font-weight: 800; }
+.perfil-btn .avatar { font-size: 64px; }
+.perfil-btn.nuevo { opacity: .75; }
+
+/* Formulario de perfil */
+.form-perfil { align-items: stretch; max-width: 520px; margin: 0 auto; }
+.form-perfil .nota { text-align: center; margin: 0; }
+.campo { display: flex; flex-direction: column; gap: 8px; font-weight: 800; font-size: 18px; }
+.campo input { padding: 14px; border-radius: 14px; border: 3px solid #0001; font-size: 22px; }
+.campo input.error { border-color: #e53935; }
+.elegir { display: flex; flex-wrap: wrap; gap: 8px; }
+.elegir button { background: #fff; border-radius: 14px; padding: 10px 14px; font-size: 18px; box-shadow: 0 3px 0 #0002; border: 3px solid transparent; }
+.elegir button.activo { border-color: #43a047; background: #e8f5e9; }
+.elegir.avatares button { font-size: 30px; padding: 6px 10px; }
+
+/* Números de 2 y 3 cifras */
+.numero.n2 { font-size: 36px; } .numero.n3 { font-size: 28px; }
+.opcion .numero.n2 { font-size: min(12vw, 64px); } .opcion .numero.n3 { font-size: min(9vw, 50px); }
+.numero.gigante.n2 { font-size: min(32vw, 160px); } .numero.gigante.n3 { font-size: min(26vw, 130px); }
+.grilla.numeros { grid-template-columns: repeat(auto-fill, minmax(62px, 1fr)); gap: 8px; }
+.decenas { margin: 0; font-size: 20px; font-weight: 800; }
+
+/* Decenas y unidades */
+.bloques { display: flex; gap: 14px; align-items: flex-end; justify-content: center; flex-wrap: wrap; max-width: 420px; }
+.grupo-d { display: flex; gap: 5px; flex-wrap: wrap; justify-content: center; }
+.grupo-u { display: grid; grid-template-columns: repeat(3, 16px); gap: 4px; align-content: end; }
+.decena, .unidad { position: relative; cursor: pointer; display: grid; gap: 2px; }
+.decena { grid-template-rows: repeat(10, 10px); width: 16px; padding: 2px; background: #2e7d32; border-radius: 4px; }
+.decena i, .unidad i { display: block; background: #a5d6a7; border-radius: 2px; }
+.unidad { width: 16px; height: 16px; padding: 2px; background: #f9a825; border-radius: 4px; }
+.unidad i { background: #fff59d; height: 100%; }
+.contable.contado { transform: scale(1.1); }
+.contable.contado::after {
+  content: attr(data-n); position: absolute; top: -18px; left: 50%; transform: translateX(-50%);
+  background: #43a047; color: #fff; font-size: 12px; font-weight: 900; border-radius: 10px; padding: 1px 5px; white-space: nowrap;
+}
+.obj.contado::after { top: -6px; right: -8px; left: auto; transform: none; font-size: 16px; padding: 2px 7px; }
+
+/* Posiciones */
+.flecha { font-size: 52px; }
+.cruz { display: grid; grid-template-columns: repeat(3, min(26vw, 120px)); grid-template-rows: repeat(3, min(26vw, 120px)); gap: 8px; }
+.celda-ref { display: grid; place-items: center; font-size: min(20vw, 90px); background: #fff8; border-radius: 24px; }
+.celda-pos { background: #fff; border-radius: 24px; font-size: min(14vw, 64px); box-shadow: 0 5px 0 #0002; display: grid; place-items: center; }
+.celda-pos:empty { visibility: hidden; }
+.cruz .opcion { width: auto; aspect-ratio: auto; }
+
+/* Mi cuerpo */
+.cuerpo-caja { display: flex; justify-content: center; }
+.cuerpo-svg { height: min(58vh, 480px); width: auto; max-width: 92vw; touch-action: manipulation; }
+.parte { cursor: pointer; }
+.parte > :not(.hit) { stroke: #0003; stroke-width: 1.5; transition: stroke .2s; }
+.hit { fill-opacity: 0; stroke: none; }
+.parte.resaltada > :not(.hit) { stroke: #ff9800; stroke-width: 4; }
+.parte.correcta > :not(.hit) { stroke: #43a047; stroke-width: 5; }
+.parte.mal > :not(.hit) { stroke: #e53935; stroke-width: 4; }
+.parte.resaltada, .parte.correcta { transform-box: fill-box; transform-origin: center; animation: latido .6s 2; }
+@keyframes latido { 50% { transform: scale(1.12); } }
+.chips-cuerpo { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; max-width: 520px; }
+.chip-parte { background: #fff; border-radius: 999px; padding: 8px 14px; font-size: 18px; font-weight: 700; box-shadow: 0 3px 0 #0002; }
+.juego .consigna .cuerpo-svg { height: min(64vh, 520px); }
+
+/* Zona de padres v2 */
+.perfil-card { display: flex; align-items: center; gap: 12px; }
+.perfil-card .avatar { font-size: 44px; }
+.perfil-card div { flex: 1; }
+.perfil-card button, .ajustes > button { background: #e3f2fd; color: #1565c0; padding: 10px 14px; border-radius: 12px; font-weight: 700; }
+.ajustes > button { display: block; width: 100%; margin-top: 8px; }
+.ajustes > button.peligro { background: #ffebee; color: #c62828; }
+.tema h3 small { font-weight: 400; color: #888; font-size: 14px; }
+.botones-sel { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.botones-sel button { background: #f1f1f1; border-radius: 10px; padding: 7px 12px; font-weight: 700; font-size: 14px; }
+.celdas button.celda { border: 2px solid transparent; }
+.celdas.anchas .celda { width: auto; padding: 0 10px; font-size: 14px; }
+.celda.off { background: #fafafa; opacity: .3; border: 2px dashed #bbb !important; }
+.celda.bloq { background: #fff; border: 2px dotted #bbb !important; opacity: 1; color: #999; }
+.leyenda .celda.off { border: 2px dashed #bbb; }
+.leyenda .celda.bloq { border: 2px dotted #bbb; }
+.ajustes input[type=checkbox] { width: 24px; height: 24px; }

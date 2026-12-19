@@ -1,6 +1,6 @@
 // Guarda la app en el teléfono para que funcione sin internet.
 // Si cambiás algún archivo, subí el número de versión para que se actualice.
-const VERSION = 'aprendo-v1';
+const VERSION = 'aprendo-v2';
 const ARCHIVOS = ['./', './index.html', './styles.css', './data.js', './app.js', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png'];
 
 self.addEventListener('install', (e) => {
