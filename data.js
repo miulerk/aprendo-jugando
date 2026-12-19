@@ -2,7 +2,7 @@
 //  CONTENIDO DE LA APP — se puede editar libremente.
 // ============================================================
 
-// Frases que dice la app. Si preferís voseo ("Tocá", "Buscá"), cambialas acá y en app.js.
+// Frases que dice la app. Se pueden cambiar acá.
 const FRASES = {
   // Se completa como: "¡Muy bien, Sofía!"
   bravo: (genero) => ['¡Muy bien', '¡Excelente', '¡Lo lograste', '¡Genial', '¡Bien hecho', '¡Súper',
@@ -126,6 +126,12 @@ const MODULOS = {
       { id: 'pecho',    nombre: 'el pecho',    solo: 'pecho' },
     ],
   },
+};
+
+// Desafío mixto: una ronda con preguntas de todos los temas activados (colores, letras, números...)
+const MIXTO = {
+  titulo: 'Desafío mixto', subtitulo: 'Todo lo aprendido', icono: '🌈', color: '#ffa000',
+  intro: (nombre) => `¡Desafío mixto, ${nombre}! Vamos a ver todo lo que aprendiste.`,
 };
 
 const rango = (a, b) => Array.from({ length: b - a + 1 }, (_, i) => String(a + i));

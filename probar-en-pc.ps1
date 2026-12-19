@@ -5,7 +5,7 @@ $tipos = @{ '.html'='text/html; charset=utf-8'; '.js'='text/javascript; charset=
 $l = New-Object System.Net.HttpListener
 $l.Prefixes.Add('http://localhost:8080/')
 $l.Start()
-Write-Host "Abrí http://localhost:8080 en el navegador. Ctrl+C para cerrar."
+Write-Host "Abre http://localhost:8080 en el navegador. Ctrl+C para cerrar."
 while ($l.IsListening) {
   $ctx = $l.GetContext()
   $ruta = [Uri]::UnescapeDataString($ctx.Request.Url.AbsolutePath.TrimStart('/'))
