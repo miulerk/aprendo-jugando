@@ -61,7 +61,7 @@ function distractores(mod, item, cant) {
 let voz = null;
 function elegirVoz() {
   const vs = speechSynthesis.getVoices().filter((v) => v.lang.toLowerCase().startsWith('es'));
-  voz = vs.find((v) => /es[-_](AR|419|UY|CL)/i.test(v.lang)) || vs.find((v) => /es[-_](US|MX|CO)/i.test(v.lang)) || vs[0] || null;
+  voz = vs.find((v) => /es[-_]CL/i.test(v.lang)) || vs.find((v) => /es[-_](419|AR|UY|PE)/i.test(v.lang)) || vs.find((v) => /es[-_](US|MX|CO)/i.test(v.lang)) || vs[0] || null;
 }
 if ('speechSynthesis' in window) { elegirVoz(); speechSynthesis.onvoiceschanged = elegirVoz; }
 let hablando = 0;
@@ -369,6 +369,14 @@ function botonMantener(btn, accion) {
   btn.addEventListener('contextmenu', (e) => e.preventDefault());
 }
 
+// Avisa a los padres si el teléfono no tiene una voz en español
+function estadoVoz() {
+  if (!('speechSynthesis' in window)) return '<p class="aviso">⚠️ Este navegador no puede hablar. Usa Chrome en Android.</p>';
+  elegirVoz();
+  if (voz) return `<p class="nota">Usando: ${voz.name} (${voz.lang}). Para que hable sin internet, descarga la voz en Ajustes → Sistema → Idioma → Salida de texto a voz.</p>`;
+  return `<p class="aviso">⚠️ No se encontró una voz en español, así que la app puede hablar con acento en inglés o no hablar. En el teléfono ve a Ajustes → Sistema → Idioma → Salida de texto a voz, elige el motor de Google y descarga Español.</p>`;
+}
+
 function zonaPadres() {
   const bloques = Object.entries(MODULOS).map(([mod, M]) => {
     const abiertosSet = new Set(desbloqueados(mod).map((i) => i.id));
@@ -394,6 +402,11 @@ function zonaPadres() {
         <span class="celda bloq">🔒</span> Todavía no
       </div>
       ${bloques}
+      <section class="voz">
+        <h3>Voz</h3>
+        ${estadoVoz()}
+        <button id="probar-voz">🔊 Probar voz</button>
+      </section>
       <section class="ajustes">
         <h3>Ajustes</h3>
         <label>Preguntas por ronda <select id="preg">${opt([5, 8, 10], ajustes.preguntas)}</select></label>
@@ -412,6 +425,7 @@ function zonaPadres() {
       </section>
     </div>`);
   el.querySelector('.volver').onclick = inicio;
+  el.querySelector('#probar-voz').onclick = () => decir('Hola. Así suena la voz de Aprendo Jugando.');
   el.querySelector('#preg').onchange = (e) => { ajustes.preguntas = +e.target.value; store.set('ajustes', ajustes); };
   el.querySelector('#rondas').onchange = (e) => { ajustes.rondasDia = +e.target.value; store.set('ajustes', ajustes); };
   el.querySelector('#borrar').onclick = () => {

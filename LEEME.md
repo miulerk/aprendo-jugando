@@ -19,7 +19,7 @@ App para chicos de 4 a 5 años: **colores, letras y números**. Funciona en el n
 powershell -ExecutionPolicy Bypass -File probar-en-pc.ps1
 ```
 
-Después abrí http://localhost:8080 en Chrome (con F12 → ícono de celular se ve como en un teléfono).
+Después abre http://localhost:8080 en Chrome (con F12 → ícono de celular se ve como en un teléfono).
 
 ## Ponerla en el celular Android
 
@@ -30,11 +30,11 @@ Para instalarla, la app tiene que estar publicada en una dirección **https**. H
 
 Luego, en el celular: abrir la dirección en **Chrome** → menú ⋮ → **Agregar a pantalla de inicio / Instalar app**. Abrirla una vez con internet; después funciona sin conexión.
 
-> Consejo: activá **Fijar pantalla** (Ajustes → Seguridad → Fijar apps) para que tu hijo no pueda salir de la app.
+> Consejo: activa **Fijar pantalla** (Ajustes → Seguridad → Fijar apps) para que tu hijo no pueda salir de la app.
 
 ## Personalizar
 
 - Palabras, emojis, colores y frases: `data.js` (está comentado).
-- Si preferís voseo ("Tocá", "Buscá"), cambiá las frases en `data.js` y `app.js`.
-- Después de cambiar archivos ya publicados, subí el número en `sw.js` (`aprendo-v1` → `aprendo-v2`) para que el celular tome la versión nueva.
-- La voz es la del teléfono: si suena rara, en Android ir a *Ajustes → Idioma → Salida de texto a voz* y elegir Español (descargar la voz para que ande sin internet).
+- Las frases que dice la app están en `data.js` y las consignas del juego en `app.js`.
+- Después de cambiar archivos ya publicados, sube el número en `sw.js` (por ejemplo `aprendo-v2` → `aprendo-v3`) para que el celular tome la versión nueva.
+- La voz es la del teléfono: si suena rara, en Android ir a *Ajustes → Idioma → Salida de texto a voz* y elegir Español (descargar la voz para que funcione sin internet). La Zona para padres muestra qué voz se está usando y avisa si no hay ninguna en español.

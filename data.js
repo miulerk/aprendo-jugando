@@ -2,7 +2,7 @@
 //  CONTENIDO DE LA APP — se puede editar libremente.
 // ============================================================
 
-// Frases que dice la app. Si preferís voseo ("Tocá", "Buscá"), cambialas acá.
+// Frases que dice la app. Se pueden cambiar acá.
 const FRASES = {
   bravo: ['¡Muy bien!', '¡Excelente!', '¡Lo lograste!', '¡Genial!', '¡Bien hecho!', '¡Súper!'],
   otraVez: 'Casi. Intenta otra vez.',
