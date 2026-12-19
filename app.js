@@ -211,36 +211,57 @@ function escenaCruz(ref, contenido = {}, clase = '') {
   return `<div class="cruz ${clase}">${celdas.join('')}</div>`;
 }
 
-// Dibujo del cuerpo: cada parte se puede tocar
+// Dibujo del cuerpo: cada parte se puede tocar.
+// Cabeza grande, brazos y piernas abiertos para que las partes chicas no queden pegadas.
+// Las zonas "hit" son invisibles y agrandan lo que se puede tocar.
+const ANCHO_CUERPO = 300;
 function cuerpoSVG(genero) {
   const piel = '#f6c89f', piel2 = '#eaa97c', ropa = '#4fc3f7', ropa2 = '#29a8e0', short = '#5c6bc0', pelo = '#6d4c41';
-  const rect = (x, y, w, hh, rx, fill, m, extra = '') => `<rect x="${m ? 200 - x - w : x}" y="${y}" width="${w}" height="${hh}" rx="${rx}" fill="${fill}" ${extra}/>`;
-  const circ = (cx, cy, r, fill, m, extra = '') => `<circle cx="${m ? 200 - cx : cx}" cy="${cy}" r="${r}" fill="${fill}" ${extra}/>`;
-  const elip = (cx, cy, rx, ry, fill, m, extra = '') => `<ellipse cx="${m ? 200 - cx : cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="${fill}" ${extra}/>`;
-  const par = (fn) => fn(false) + fn(true);
+  const rot = (a, x, y) => (a ? ` transform="rotate(${a} ${x} ${y})"` : '');
+  // Rectángulo centrado en (cx, cy), girado "a" grados
+  const barra = (cx, cy, w, hh, a, fill, extra = '') => `<rect x="${cx - w / 2}" y="${cy - hh / 2}" width="${w}" height="${hh}" rx="${Math.min(w, hh) / 2}" fill="${fill}"${rot(a, cx, cy)} ${extra}/>`;
+  const circ = (cx, cy, r, fill, extra = '') => `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${fill}" ${extra}/>`;
+  const elip = (cx, cy, rx, ry, fill, extra = '') => `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="${fill}" ${extra}/>`;
+  // Dibuja el lado izquierdo y lo copia en espejo para el derecho
+  const par = (s) => s + `<g transform="matrix(-1 0 0 1 ${ANCHO_CUERPO} 0)">${s}</g>`;
   const hit = 'class="hit"';
   const g = (id, inner) => `<g class="parte" data-parte="${id}">${inner}</g>`;
-  const colitas = genero === 'nina' ? circ(50, 50, 14, pelo) + circ(150, 50, 14, pelo) : '';
-  return `<svg class="cuerpo-svg" viewBox="0 0 200 400" xmlns="http://www.w3.org/2000/svg">
-    ${g('piernas', par((m) => rect(70, 250, 24, 56, 10, piel, m) + rect(70, 316, 24, 46, 10, piel, m)))}
-    ${g('rodillas', par((m) => circ(82, 311, 12, piel2, m)))}
-    ${g('pies', par((m) => elip(76, 370, 19, 10, piel, m)))}
-    <rect x="66" y="224" width="68" height="38" rx="8" fill="${short}"/>
-    ${g('brazos', par((m) => rect(43, 138, 20, 48, 10, piel, m) + rect(43, 194, 20, 44, 10, piel, m)))}
-    ${g('codos', par((m) => circ(53, 190, 10, piel2, m)))}
-    ${g('manos', par((m) => circ(53, 247, 13, piel, m)))}
-    ${g('dedos', par((m) => [42, 47.5, 53, 58.5].map((x) => rect(x - 2.5, 254, 5, 18, 2.5, piel, m)).join('') + rect(38, 262, 30, 14, 0, '#000', m, hit)))}
-    ${g('panza', `<path d="M66 176 H134 V222 Q134 232 124 232 H76 Q66 232 66 222 Z" fill="${ropa}"/><circle cx="100" cy="206" r="2.5" fill="#1b6f99"/>`)}
-    ${g('pecho', `<path d="M80 122 H120 Q134 122 134 136 V177 H66 V136 Q66 122 80 122 Z" fill="${ropa}"/><path d="M100 138 l4 8 9 1 -7 6 2 9 -8 -5 -8 5 2 -9 -7 -6 9 -1z" fill="#fff59d"/>`)}
-    ${g('hombros', par((m) => circ(66, 136, 15, ropa2, m)))}
-    ${g('cuello', rect(90, 104, 20, 24, 6, piel2))}
-    ${g('orejas', par((m) => elip(58, 72, 8, 12, piel2, m)))}
-    ${g('cabeza', circ(100, 70, 42, piel))}
-    ${g('pelo', colitas + `<path d="M57 70 Q56 24 100 25 Q144 24 143 70 Q136 46 100 44 Q64 46 57 70 Z" fill="${pelo}"/>`)}
-    ${g('ojos', par((m) => elip(84, 68, 8, 9, '#fff', m) + circ(85, 69, 4.5, '#3e2723', m) + circ(84, 68, 12, '#000', m, hit)))}
-    ${g('nariz', elip(100, 84, 5, 6.5, piel2) + circ(100, 84, 10, '#000', false, hit))}
-    ${g('boca', '<path d="M86 97 Q100 112 114 97 Q100 103 86 97 Z" fill="#e57373"/>' + elip(100, 102, 17, 9, '#000', false, hit))}
+  const dedos = [-34, -12, 10, 32].map((a) => `<rect x="-3.5" y="0" width="7" height="30" rx="3.5" fill="${piel}" transform="translate(40 302) rotate(${a + 14})"/>`).join('');
+  const colitas = genero === 'nina' ? circ(78, 52, 20, pelo) + circ(222, 52, 20, pelo) : '';
+  return `<svg class="cuerpo-svg" viewBox="0 0 ${ANCHO_CUERPO} 440" xmlns="http://www.w3.org/2000/svg">
+    ${g('piernas', par(barra(120, 338, 30, 58, 10, piel) + barra(112, 390, 28, 50, 6, piel)) + par(barra(118, 362, 46, 112, 8, '#000', hit)))}
+    ${g('rodillas', par(circ(115, 365, 14, piel2) + circ(115, 365, 20, '#000', hit)))}
+    ${g('pies', par(elip(100, 420, 26, 13, piel) + elip(100, 420, 34, 19, '#000', hit)))}
+    <rect x="100" y="268" width="100" height="46" rx="10" fill="${short}"/>
+    ${g('brazos', par(barra(79, 209, 26, 68, 31, piel) + barra(53, 266, 24, 60, 18, piel)) + par(barra(68, 238, 46, 130, 24, '#000', hit)))}
+    ${g('codos', par(circ(62, 238, 13, piel2) + circ(62, 238, 20, '#000', hit)))}
+    ${g('dedos', par(dedos + elip(36, 322, 22, 16, '#000', hit)))}
+    ${g('manos', par(circ(42, 298, 17, piel) + circ(42, 296, 22, '#000', hit)))}
+    ${g('panza', `<path d="M100 220 H200 V262 Q200 276 186 276 H114 Q100 276 100 262 Z" fill="${ropa}"/><circle cx="150" cy="250" r="3" fill="#1b6f99"/>`)}
+    ${g('pecho', `<path d="M118 158 H182 Q200 158 200 176 V222 H100 V176 Q100 158 118 158 Z" fill="${ropa}"/><path d="M150 172 l5 10 11 1 -8 7 2 11 -10 -6 -10 6 2 -11 -8 -7 11 -1z" fill="#fff59d"/>`)}
+    ${g('hombros', par(circ(104, 174, 19, ropa2) + circ(104, 174, 24, '#000', hit)))}
+    ${g('cuello', barra(150, 152, 28, 26, 0, piel2) + barra(150, 152, 46, 26, 0, '#000', hit))}
+    ${g('cabeza', circ(150, 88, 60, piel))}
+    ${g('orejas', par(elip(90, 92, 11, 17, piel2) + elip(84, 92, 17, 24, '#000', hit)))}
+    ${g('pelo', colitas + `<path d="M89 84 Q86 26 150 26 Q214 26 211 84 Q202 50 150 48 Q98 50 89 84 Z" fill="${pelo}"/><path d="M90 60 Q150 18 210 60 Q150 34 90 60 Z" fill="#000" ${hit}/>`)}
+    ${g('ojos', par(elip(127, 88, 12, 13, '#fff') + circ(128, 90, 6.5, '#3e2723') + circ(130, 87, 2, '#fff') + circ(127, 87, 16, '#000', hit)))}
+    ${g('nariz', elip(150, 109, 7, 9, piel2) + circ(150, 109, 12, '#000', hit))}
+    ${g('boca', '<path d="M128 124 Q150 146 172 124 Q150 132 128 124 Z" fill="#e57373"/>' + elip(150, 132, 25, 12, '#000', hit))}
   </svg>`;
+}
+// Partes grandes: si se toca una de estas justo al lado de la parte pedida, cuenta como acierto
+const PARTES_GRANDES = new Set(['cabeza', 'pecho', 'panza', 'brazos', 'piernas', 'pelo']);
+// Qué parte tocó. Con "objetivo" (modo Jugar) se perdonan los toques que quedan
+// a pocos milímetros de la parte pedida (sobre el fondo o sobre una parte grande vecina).
+function parteTocada(svg, e, objetivo) {
+  const id = e.target.closest('[data-parte]')?.dataset.parte || null;
+  if (!objetivo || id === objetivo || (id && !PARTES_GRANDES.has(id))) return id;
+  const margen = 16; // en píxeles de pantalla
+  const cerca = [...svg.querySelectorAll(`[data-parte="${objetivo}"] *`)].some((s) => {
+    const r = s.getBoundingClientRect();
+    return r.width && e.clientX >= r.left - margen && e.clientX <= r.right + margen && e.clientY >= r.top - margen && e.clientY <= r.bottom + margen;
+  });
+  return cerca ? objetivo : id;
 }
 function resaltar(svg, id) {
   svg.querySelectorAll('.parte.resaltada').forEach((x) => x.classList.remove('resaltada'));
@@ -353,6 +374,13 @@ function inicio() {
     cont.appendChild(b);
   }
   if (!cont.children.length) cont.appendChild(h('<p class="nota">No hay temas activos. Actívalos en la zona para padres.</p>'));
+  // Desafío mixto: preguntas de todos los temas en una misma ronda
+  if (temasActivos().length >= 2) {
+    const limite = limiteAlcanzado();
+    const b = h(`<button class="modulo mixto ${limite ? 'apagado' : ''}" style="--c:${MIXTO.color}"><span class="ico">${limite ? '🌙' : MIXTO.icono}</span><span>${MIXTO.titulo}<small>${MIXTO.subtitulo}</small></span></button>`);
+    b.onclick = () => { sonidoTap(); if (limite) decir(FRASES.porHoy(actual.nombre)); else juego('mixto'); };
+    cont.appendChild(b);
+  }
   botonMantener(el.querySelector('.padres'), zonaPadres);
   pantalla(el);
 }
@@ -467,16 +495,31 @@ function explorarCuerpo() {
     resaltar(svg, id); sonidoTap();
     decir(`${cap(it.nombre)}. ¡Toca ${tu(it)} ${it.solo}!`);
   };
-  svg.addEventListener('click', (e) => { const g = e.target.closest('[data-parte]'); if (g) nombrar(g.dataset.parte); });
+  svg.addEventListener('click', (e) => { const id = parteTocada(svg, e); if (id) nombrar(id); });
   el.querySelectorAll('.chip-parte').forEach((b) => (b.onclick = () => nombrar(b.dataset.id)));
   pantalla(el);
   decir('Toca una parte del cuerpo y te digo cómo se llama.');
 }
 
 // ---------- Modo Jugar ----------
+// Temas con algo activado por los padres
+const temasActivos = () => Object.keys(MODULOS).filter((m) => pool(m).length);
+// Orden de temas del Desafío mixto: pasa por todos antes de repetir y nunca repite el mismo dos veces seguidas
+function colaMixta(n) {
+  const temas = temasActivos(), cola = [];
+  while (cola.length < n) {
+    const tanda = shuffle(temas);
+    if (tanda.length > 1 && tanda[0] === cola[cola.length - 1]) tanda.push(tanda.shift());
+    cola.push(...tanda);
+  }
+  return cola.slice(0, n);
+}
+
+// mod: un tema ('colores', 'letras'...) o 'mixto' para mezclar todos
 function juego(mod) {
-  const M = MODULOS[mod];
-  const ronda = { mod, n: 0, estrellas: 0, ultimo: null, practicados: [] };
+  const mixto = mod === 'mixto';
+  const M = mixto ? MIXTO : MODULOS[mod];
+  const ronda = { mod, n: 0, estrellas: 0, ultimos: {}, practicados: [], cola: mixto ? colaMixta(datos.ajustes.preguntas) : null };
   const el = h(`
     <div class="pantalla juego" style="--c:${M.color}">
       <div class="barra">
@@ -484,14 +527,16 @@ function juego(mod) {
         <div class="progreso"></div>
         <button class="repetir" aria-label="Repetir">🔊</button>
       </div>
+      ${mixto ? '<div class="tema-actual"></div>' : ''}
       <div class="consigna"></div>
       <div class="opciones"></div>
     </div>`);
-  el.querySelector('.volver').onclick = () => menuModulo(mod);
+  el.querySelector('.volver').onclick = () => (mixto ? inicio() : menuModulo(mod));
   pantalla(el);
   const prog = el.querySelector('.progreso');
   for (let i = 0; i < datos.ajustes.preguntas; i++) prog.appendChild(h('<span class="punto"></span>'));
-  siguientePregunta(el, ronda);
+  if (mixto) decir(MIXTO.intro(actual.nombre)).then(() => siguientePregunta(el, ronda));
+  else siguientePregunta(el, ronda);
 }
 
 function armarPregunta(mod, item) {
@@ -542,10 +587,16 @@ function armarPregunta(mod, item) {
 async function siguientePregunta(el, ronda) {
   if (!el.isConnected) return;
   if (ronda.n >= datos.ajustes.preguntas) return finRonda(ronda);
-  const { mod } = ronda;
-  const item = elegirItem(mod, ronda.ultimo);
-  ronda.ultimo = item.id;
-  if (!ronda.practicados.includes(item)) ronda.practicados.push(item);
+  // En el Desafío mixto cada pregunta es de un tema distinto
+  const mod = ronda.cola ? ronda.cola[ronda.n] : ronda.mod;
+  const item = elegirItem(mod, ronda.ultimos[mod]);
+  ronda.ultimos[mod] = item.id;
+  if (!ronda.practicados.some((p) => p.item === item)) ronda.practicados.push({ mod, item });
+  if (ronda.cola) {
+    const T = MODULOS[mod];
+    el.style.setProperty('--c', T.color);
+    el.querySelector('.tema-actual').innerHTML = `${T.icono} ${T.titulo}`;
+  }
   const P = armarPregunta(mod, item);
   let fallo = false, resuelto = false;
 
@@ -586,7 +637,10 @@ async function siguientePregunta(el, ronda) {
 
   if (P.modo === 'cuerpo') {
     const svg = consigna.querySelector('svg');
-    svg.addEventListener('click', (e) => { const g = e.target.closest('[data-parte]'); if (g) responder(g.dataset.parte, g); });
+    svg.addEventListener('click', (e) => {
+      const id = parteTocada(svg, e, item.id);
+      if (id) responder(id, svg.querySelector(`[data-parte="${id}"]`));
+    });
   } else if (P.modo === 'cruz') {
     for (const o of P.opciones) {
       const celda = consigna.querySelector(`[data-celda="${o.id}"]`);
@@ -607,15 +661,18 @@ async function siguientePregunta(el, ronda) {
 
 async function finRonda(ronda) {
   sumarRonda();
-  const M = MODULOS[ronda.mod];
-  const nuevos = revisarDesbloqueo(ronda.mod);
-  const item = rand(ronda.practicados);
-  const desafio = rand(DESAFIOS[ronda.mod](item));
+  const mixto = ronda.mod === 'mixto';
+  const M = mixto ? MIXTO : MODULOS[ronda.mod];
+  const temas = [...new Set(ronda.practicados.map((p) => p.mod))];
+  const nuevos = temas.map(revisarDesbloqueo).some(Boolean);
+  const { mod, item } = rand(ronda.practicados);
+  const desafio = rand(DESAFIOS[mod](item));
   const total = datos.ajustes.preguntas;
   const el = h(`
     <div class="pantalla fin" style="--c:${M.color}">
       <div class="estrellas">${'⭐'.repeat(ronda.estrellas)}${'☆'.repeat(total - ronda.estrellas)}</div>
       <h1 class="titulo">¡Terminaste, ${esc(actual.nombre)}!</h1>
+      ${mixto ? `<div class="temas-jugados">${temas.map((t) => MODULOS[t].icono).join(' ')}</div>` : ''}
       ${nuevos ? '<div class="nuevos">🎁 ¡Desbloqueaste cosas nuevas!</div>' : ''}
       <div class="desafio"><div class="ico">🏡</div><b>Desafío fuera de la pantalla</b><p>${desafio}</p></div>
       <button class="grande listo">¡Listo!</button>

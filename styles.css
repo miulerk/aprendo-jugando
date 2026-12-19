@@ -211,7 +211,7 @@ input { user-select: text; -webkit-user-select: text; font: inherit; }
 
 /* Mi cuerpo */
 .cuerpo-caja { display: flex; justify-content: center; }
-.cuerpo-svg { height: min(58vh, 480px); width: auto; max-width: 92vw; touch-action: manipulation; }
+.cuerpo-svg { height: min(62vh, 620px); width: auto; max-width: 96vw; touch-action: manipulation; }
 .parte { cursor: pointer; }
 .parte > :not(.hit) { stroke: #0003; stroke-width: 1.5; transition: stroke .2s; }
 .hit { fill-opacity: 0; stroke: none; }
@@ -222,7 +222,9 @@ input { user-select: text; -webkit-user-select: text; font: inherit; }
 @keyframes latido { 50% { transform: scale(1.12); } }
 .chips-cuerpo { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; max-width: 520px; }
 .chip-parte { background: #fff; border-radius: 999px; padding: 8px 14px; font-size: 18px; font-weight: 700; box-shadow: 0 3px 0 #0002; }
-.juego .consigna .cuerpo-svg { height: min(64vh, 520px); }
+/* En el juego el cuerpo usa todo el alto libre de la pantalla */
+.juego .consigna .cuerpo-svg { height: min(calc(100dvh - 150px), 760px); }
+.juego:has(.tema-actual) .consigna .cuerpo-svg { height: min(calc(100dvh - 200px), 760px); }
 
 /* Zona de padres v2 */
 .perfil-card { display: flex; align-items: center; gap: 12px; }
@@ -241,3 +243,11 @@ input { user-select: text; -webkit-user-select: text; font: inherit; }
 .leyenda .celda.off { border: 2px dashed #bbb; }
 .leyenda .celda.bloq { border: 2px dotted #bbb; }
 .ajustes input[type=checkbox] { width: 24px; height: 24px; }
+
+/* Desafío mixto */
+.modulo.mixto { background: linear-gradient(120deg, #ef5350, #ffa726 30%, #66bb6a 55%, #42a5f5 80%, #ab47bc); }
+.modulo.mixto > span:last-child { text-align: left; }
+.modulo.mixto small { display: block; font-size: .5em; font-weight: 700; opacity: .9; }
+.modulo.apagado { filter: grayscale(.7); opacity: .7; }
+.tema-actual { background: var(--c); color: #fff; font-weight: 800; font-size: 20px; padding: 4px 16px; border-radius: 999px; box-shadow: 0 3px 0 #0002; transition: background .3s; }
+.temas-jugados { font-size: 40px; letter-spacing: 6px; }

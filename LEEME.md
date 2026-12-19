@@ -9,11 +9,12 @@ App para chicos de 2 a 8 años: **colores, letras, números (1 a 100), posicione
 - **Los padres eligen qué aprende:** en la zona para padres se activa cada color, letra, número, posición o parte del cuerpo por separado, con "Todos" y "Ninguno" en cada tema (y atajos 1–10, 1–20, 1–50 en números).
 - **Dos modos por tema:** *Aprender* (tocar y escuchar, sin presión) y *Jugar* (preguntas cortas).
 - **Números grandes con decenas y unidades:** del 11 al 100 se muestran barras de 10 y cuadraditos sueltos; tocarlos cuenta "diez, veinte, treinta… treinta y uno".
-- **Mi cuerpo:** un dibujo para tocar cada parte; después de acertar, la app le pide que se toque su propio cuerpo.
+- **Mi cuerpo:** un dibujo grande para tocar cada parte, con zonas de toque generosas (si toca justo al lado de la parte pedida, cuenta); después de acertar, la app le pide que se toque su propio cuerpo.
 - **Habla:** cada consigna se dice en voz alta, así que no hace falta saber leer. El 🔊 o el 👂 la repiten.
 - **Equivocarse enseña:** si toca la opción incorrecta no pierde nada; la app le dice qué tocó ("Esa es la E") y le vuelve a pedir la correcta.
 - **Avanza a su ritmo:** las letras arrancan por las vocales, los números del 1 al 5 y los 4 colores básicos. Cuando domina lo que tiene, se desbloquea lo siguiente.
 - **Repite lo que le cuesta:** lo que falla aparece más seguido.
+- **Desafío mixto (todo lo aprendido):** una ronda con preguntas de todos los temas activados, una de cada tema antes de repetir (colores, letras, números, posiciones, cuerpo).
 - **Rondas cortas** (8 preguntas) y un **límite de rondas por día** (3 por defecto).
 - **Desafío fuera de la pantalla** al terminar cada ronda: "Busca algo rojo en tu casa", "Da 4 saltos"...
 - **Zona para padres** (mantener presionado el botón de abajo 2 segundos): qué sabe, qué le cuesta, ajustes.
