@@ -32,7 +32,7 @@ const MODULOS = {
     inicial: 4, desbloqueo: 2,
     items: [
       { id: 'rojo',     nombre: 'rojo',     hex: '#e53935', ejemplos: [['🍓', 'la frutilla'], ['🍎', 'la manzana'], ['🚒', 'el camión de bomberos']] },
-      { id: 'azul',     nombre: 'azul',     hex: '#1e63d6', ejemplos: [['🫐', 'el arándano'], ['💧', 'la gota de agua'], ['🐳', 'la ballena']] },
+      { id: 'azul',     nombre: 'azul',     hex: '#1e63d6', ejemplos: [['🚙', 'la camioneta'], ['💧', 'la gota de agua'], ['🐳', 'la ballena']] },
       { id: 'amarillo', nombre: 'amarillo', hex: '#fdd835', ejemplos: [['🍌', 'la banana'], ['🌻', 'el girasol'], ['🐥', 'el pollito']] },
       { id: 'verde',    nombre: 'verde',    hex: '#43a047', ejemplos: [['🐸', 'la rana'], ['🥦', 'el brócoli'], ['🍀', 'el trébol']] },
       { id: 'naranja',  nombre: 'naranja',  hex: '#fb8c00', ejemplos: [['🍊', 'la mandarina'], ['🥕', 'la zanahoria'], ['🎃', 'la calabaza']] },
