@@ -269,6 +269,27 @@ function resaltar(svg, id) {
   if (g) { void g.getBBox(); g.classList.add('resaltada'); }
 }
 
+// ---------------- Aviso flotante ----------------
+// Solo texto (no se dice en voz alta, para no darle ideas al niño)
+function avisar(texto) {
+  document.querySelector('.aviso-flotante')?.remove();
+  const a = h(`<div class="aviso-flotante">${texto}</div>`);
+  document.body.appendChild(a);
+  setTimeout(() => a.remove(), 2500);
+}
+
+// ---------------- Botón "atrás" de Android ----------------
+// Se deja siempre una página extra en el historial: "atrás" la consume y no cierra la app.
+// Chrome solo respeta las páginas agregadas después de un toque, por eso se rearma en cada toque.
+let atrasProtegido = false;
+function protegerAtras() { if (!atrasProtegido) { history.pushState({ aj: Date.now() }, ''); atrasProtegido = true; } }
+window.addEventListener('popstate', () => {
+  atrasProtegido = false;
+  history.pushState({ aj: Date.now() }, '');
+  avisar('🔒 El botón atrás está bloqueado');
+});
+document.addEventListener('pointerdown', protegerAtras, true);
+
 // ---------------- Pantallas ----------------
 function pantalla(el) { window.speechSynthesis?.cancel(); $app.replaceChildren(el); window.scrollTo(0, 0); }
 
@@ -361,11 +382,10 @@ function formPerfil(existente) {
 function inicio() {
   const el = h(`
     <div class="pantalla inicio">
-      <button class="quien"><span class="avatar">${actual.avatar}</span>${esc(actual.nombre)}<small>cambiar</small></button>
+      <div class="quien"><span class="avatar">${actual.avatar}</span>${esc(actual.nombre)}</div>
       <div class="modulos"></div>
       <button class="padres" aria-label="Zona para padres">👨‍👩‍👧 Mantén presionado para padres</button>
     </div>`);
-  el.querySelector('.quien').onclick = () => { sonidoTap(); elegirPerfil(); };
   const cont = el.querySelector('.modulos');
   for (const [key, M] of Object.entries(MODULOS)) {
     if (!pool(key).length) continue; // los padres lo desactivaron
@@ -523,7 +543,7 @@ function juego(mod) {
   const el = h(`
     <div class="pantalla juego" style="--c:${M.color}">
       <div class="barra">
-        <button class="volver" aria-label="Salir">✖</button>
+        <button class="volver mantener" aria-label="Salir (mantener presionado)">✖</button>
         <div class="progreso"></div>
         <button class="repetir" aria-label="Repetir">🔊</button>
       </div>
@@ -531,7 +551,7 @@ function juego(mod) {
       <div class="consigna"></div>
       <div class="opciones"></div>
     </div>`);
-  el.querySelector('.volver').onclick = () => (mixto ? inicio() : menuModulo(mod));
+  botonMantener(el.querySelector('.volver'), () => (mixto ? inicio() : menuModulo(mod)), 'Para salir, mantén presionada la ✖');
   pantalla(el);
   const prog = el.querySelector('.progreso');
   for (let i = 0; i < datos.ajustes.preguntas; i++) prog.appendChild(h('<span class="punto"></span>'));
@@ -686,10 +706,15 @@ async function finRonda(ronda) {
 }
 
 // ---------- Zona de padres ----------
-function botonMantener(btn, accion) {
+// Botón que hay que mantener presionado 2 segundos. "aviso": texto que aparece si solo lo tocan.
+function botonMantener(btn, accion, aviso) {
   let t = null;
-  const empezar = (e) => { e.preventDefault(); btn.classList.add('cargando'); t = setTimeout(() => { btn.classList.remove('cargando'); accion(); }, 2000); };
-  const cancelar = () => { clearTimeout(t); btn.classList.remove('cargando'); };
+  const empezar = (e) => { e.preventDefault(); btn.classList.add('cargando'); t = setTimeout(() => { t = null; btn.classList.remove('cargando'); accion(); }, 2000); };
+  const cancelar = () => {
+    if (!t) return;
+    clearTimeout(t); t = null; btn.classList.remove('cargando');
+    if (aviso) avisar(aviso);
+  };
   btn.addEventListener('pointerdown', empezar);
   ['pointerup', 'pointerleave', 'pointercancel'].forEach((ev) => btn.addEventListener(ev, cancelar));
   btn.addEventListener('contextmenu', (e) => e.preventDefault());
@@ -765,6 +790,7 @@ function zonaPadres() {
         <div><b>${esc(actual.nombre)}</b><br><small>${actual.edad}${actual.edad === 8 ? '+' : ''} años · ${generoTxt}</small></div>
         <button id="editar">Editar</button>
       </section>
+      <button id="cambiar-jugador" class="cambiar-jugador">👥 Cambiar de jugador</button>
       <section>
         <h3>Qué aprende ${esc(actual.nombre)}</h3>
         <p class="nota">Toca cada uno para activarlo o desactivarlo. El color muestra cuánto sabe. Si un tema queda sin nada activado, no aparece en el menú.</p>
@@ -802,6 +828,7 @@ function zonaPadres() {
           <li>Hagan el "desafío fuera de la pantalla": ahí se fija lo aprendido.</li>
           <li>En "Mi cuerpo", pídele que también se toque su propio cuerpo.</li>
           <li>Izquierda y derecha cuestan hasta los 6 o 7 años: es normal.</li>
+          <li>El botón atrás está bloqueado, pero el de inicio del teléfono no se puede bloquear desde la app. Para que no salga sin querer, activa "Fijar app" en Android (Ajustes → Seguridad → Fijar apps).</li>
         </ul>
       </section>
     </div>`);
@@ -810,6 +837,7 @@ function zonaPadres() {
   el.querySelector('.volver').onclick = inicio;
   el.querySelector('#probar-voz').onclick = () => decir('Hola. Así suena la voz de Aprendo Jugando.');
   el.querySelector('#editar').onclick = () => formPerfil(actual);
+  el.querySelector('#cambiar-jugador').onclick = elegirPerfil;
   const ajuste = (id, key, conv) => (el.querySelector('#' + id).onchange = (e) => { a[key] = conv(e.target); guardarDatos(); });
   ajuste('opciones', 'opciones', (t) => +t.value);
   ajuste('preg', 'preguntas', (t) => +t.value);
