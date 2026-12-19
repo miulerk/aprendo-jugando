@@ -17,7 +17,8 @@ App para chicos de 2 a 8 años: **colores, letras, números (1 a 100), posicione
 - **Desafío mixto (todo lo aprendido):** una ronda con preguntas de todos los temas activados, una de cada tema antes de repetir (colores, letras, números, posiciones, cuerpo).
 - **Rondas cortas** (8 preguntas) y un **límite de rondas por día** (3 por defecto).
 - **Desafío fuera de la pantalla** al terminar cada ronda: "Busca algo rojo en tu casa", "Da 4 saltos"...
-- **Zona para padres** (mantener presionado el botón de abajo 2 segundos): qué sabe, qué le cuesta, ajustes.
+- **Zona para padres** (mantener presionado el botón de abajo 2 segundos): qué sabe, qué le cuesta, ajustes y **cambiar de jugador**.
+- **Difícil salir sin querer:** el botón atrás del teléfono no cierra la app, para salir de un juego hay que mantener presionada la ✖ y el perfil se elige solo al abrir la app (después, desde la zona para padres).
 
 ## Probarla en la PC
 
